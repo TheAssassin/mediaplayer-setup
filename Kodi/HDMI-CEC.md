@@ -47,3 +47,17 @@ systemctl start cecfix
 ```
 
 __CoreELEC__ seems to be missing the needed `cec-ctl` command. It is unclear whether the same effect can be achieved using `cec-client` and if so, how. Please let us know.
+
+## Android
+
+On Android, regular (short) presses on the remote control may be wrongly recognized as long presses. To fix that:
+
+Over adb (USB debugging or network debugging turned on, nothing else needed):
+
+```
+adb shell settings put secure long_press_timeout 750
+```
+
+On the box, without a computer: Settings > Accessibility > "Touch & hold delay" ("Berührungsverzögerung" if the menus are in German). It only offers Short (400 ms, the value that caused the problem), Medium (1000 ms) and Long (1500 ms). Medium also fixes it, but a deliberate long press then needs a full second of holding. With adb you can pick 750 ms exactly.
+
+The setting stays after a reboot.
